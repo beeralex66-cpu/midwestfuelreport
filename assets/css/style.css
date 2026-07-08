@@ -1,0 +1,316 @@
+/* Midwest Fuel Report — site styles */
+:root {
+  --navy: #16325C;
+  --navy-deep: #0F2344;
+  --green: #3D7A1F;
+  --green-bright: #5CA02C;
+  --ink: #1A2333;
+  --ink-secondary: #45506B;
+  --ink-muted: #6B7590;
+  --surface: #FFFFFF;
+  --bg: #F7F8FA;
+  --border: #E3E7EE;
+  --max-width: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+h1, h2, h3, h4 {
+  font-family: "Bitter", Georgia, "Times New Roman", serif;
+  color: var(--navy);
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+a { color: var(--navy); }
+a:hover { color: var(--green); }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 3px solid var(--navy);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.brand img { height: 56px; width: 56px; }
+
+.brand-name {
+  font-family: "Bitter", Georgia, serif;
+  font-weight: 800;
+  font-size: 1.45rem;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.brand-name .green { color: var(--green); }
+
+.brand-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* ---------- Nav ---------- */
+.site-nav {
+  background: var(--navy);
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  display: block;
+  padding: 12px 22px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  border-bottom: 3px solid transparent;
+}
+
+.site-nav a:hover { background: var(--navy-deep); color: #FFFFFF; }
+
+.site-nav a.active {
+  border-bottom-color: var(--green-bright);
+  background: var(--navy-deep);
+}
+
+/* ---------- Page scaffolding ---------- */
+.page-title {
+  margin: 36px 0 6px;
+  font-size: 2rem;
+}
+
+.page-subtitle {
+  color: var(--ink-secondary);
+  margin: 0 0 28px;
+  font-size: 1.05rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 40px 0 16px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.section-heading h2 { margin: 0; font-size: 1.35rem; }
+
+.section-heading .note {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 800px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .brand img { height: 44px; width: 44px; }
+  .brand-name { font-size: 1.15rem; }
+}
+
+/* ---------- Markets: daily brief ---------- */
+.brief-card { border-left: 4px solid var(--green); }
+
+.brief-date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.brief-title { font-size: 1.1rem; margin-bottom: 8px; }
+
+.brief-body { color: var(--ink-secondary); font-size: 0.95rem; margin: 0; }
+
+.brief-list { display: grid; gap: 14px; }
+
+/* ---------- Markets: charts ---------- */
+.chart-card h3 {
+  font-size: 1.02rem;
+  margin-bottom: 2px;
+}
+
+.chart-card .chart-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin: 0 0 12px;
+}
+
+.tv-embed { height: 320px; }
+
+.eia-chart-wrap { position: relative; height: 300px; }
+
+.chart-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  padding: 0 24px;
+}
+
+.source-line {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 10px;
+}
+
+/* ---------- Blog ---------- */
+.post-list { display: grid; gap: 18px; margin-bottom: 48px; }
+
+.post-card { display: block; text-decoration: none; transition: border-color 0.15s; }
+.post-card:hover { border-color: var(--green); }
+
+.post-card .post-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+.post-card h3 { margin-bottom: 6px; font-size: 1.2rem; }
+
+.post-card p { color: var(--ink-secondary); margin: 0; font-size: 0.95rem; }
+
+/* Post page */
+.post-article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px 40px;
+  margin-bottom: 48px;
+}
+
+.post-article .post-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.post-article h1 { font-size: 1.8rem; margin: 6px 0 20px; }
+
+.post-article img { max-width: 100%; }
+
+.post-article blockquote {
+  border-left: 4px solid var(--green);
+  margin: 20px 0;
+  padding: 4px 20px;
+  color: var(--ink-secondary);
+  background: var(--bg);
+}
+
+.post-article table { border-collapse: collapse; width: 100%; }
+.post-article th, .post-article td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+.post-article th { background: var(--bg); }
+
+@media (max-width: 800px) { .post-article { padding: 24px 20px; } }
+
+/* ---------- Pending pages ---------- */
+.pending {
+  text-align: center;
+  padding: 70px 24px;
+  margin: 40px 0 60px;
+}
+
+.pending .badge {
+  display: inline-block;
+  background: var(--green);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 99px;
+  padding: 6px 16px;
+  margin-bottom: 18px;
+}
+
+.pending p { color: var(--ink-secondary); max-width: 520px; margin: 8px auto; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy-deep);
+  color: #C9D2E4;
+  margin-top: 40px;
+  padding: 32px 0;
+  font-size: 0.85rem;
+}
+
+.site-footer a { color: #FFFFFF; }
+
+.footer-brand {
+  font-family: "Bitter", Georgia, serif;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.footer-disclaimer {
+  margin-top: 14px;
+  color: #8E9BB8;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}

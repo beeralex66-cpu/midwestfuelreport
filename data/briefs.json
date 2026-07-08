@@ -1,0 +1,12 @@
+[
+  {
+    "date": "July 8, 2026",
+    "title": "Sample brief: diesel steady as harvest demand builds",
+    "body": "This is a sample market brief showing the format. Each trading day, a short AI-assisted note on diesel, gasoline, and propane will appear here — what moved, why it matters to Midwest buyers, and what to watch next. Replace or automate entries in data/briefs.json."
+  },
+  {
+    "date": "July 7, 2026",
+    "title": "Sample brief: propane pre-buy window in focus",
+    "body": "Second sample entry. Summer is historically when Midwest propane contract offers are most attractive; this space will track Mont Belvieu and Conway spot values against retail contract pricing as the season develops."
+  }
+]
