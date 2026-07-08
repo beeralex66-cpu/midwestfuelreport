@@ -1,7 +1,7 @@
 // ---- Site configuration ----
 // EIA API key: register free at https://www.eia.gov/opendata/register.php
 // then paste the key between the quotes below and redeploy.
-const EIA_API_KEY = "";
+const EIA_API_KEY = "r1pLHidNskPX5iCsJte8ePqCiSRc8kcw1Qe6iVs5";
 
 // EIA v2 series powering the Midwest retail charts (PADD 2)
 const EIA_SERIES = {
