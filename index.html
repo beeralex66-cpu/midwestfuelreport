@@ -3,172 +3,273 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Midwest Fuel Report — Daily Gasoline, Diesel &amp; Propane Prices for Farmers &amp; Co-ops</title>
-  <meta name="description" content="Daily Midwest gasoline, diesel, and propane price report with live futures charts, weekly EIA retail prices, and market commentary for farmers, co-ops, and industrial fuel buyers. By Beer Energy Procurement Advisory.">
-  <meta name="keywords" content="midwest diesel prices, midwest propane prices, farm diesel prices, propane contract prices, when to buy propane, bulk fuel prices, off road diesel price">
+  <title>Cedar Energy — Independent Fuel Market Intelligence &amp; Procurement Advisory for the Midwest</title>
+  <meta name="description" content="Cedar Energy provides independent market intelligence and procurement advisory for Midwest buyers of diesel, gasoline, propane, and refined products — daily market reports, contract timing, basis analysis, and risk management.">
   <link rel="canonical" href="https://midwestfuelreport.com/">
-  <meta property="og:title" content="Midwest Fuel Report — Gasoline, Diesel & Propane Price Report">
-  <meta property="og:description" content="Daily fuel market updates and buying guidance for Midwest farmers, co-ops, and industrial users.">
+  <meta property="og:title" content="Cedar Energy — Market Intelligence. Better Fuel Decisions.">
+  <meta property="og:description" content="Independent market intelligence and procurement advisory for Midwest fuel buyers.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://midwestfuelreport.com/">
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/img/logo.svg" alt="Midwest Fuel Report logo">
-        <span>
-          <span class="brand-name">Midwest <span class="green">Fuel</span> Report</span>
-          <div class="brand-tag">Beer Energy Procurement Advisory</div>
-        </span>
+      <a class="brand" href="index.html" aria-label="Cedar Energy home">
+        <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><path d="M 88 22 A 47 47 0 1 0 96 78" fill="none" stroke="#6E7B74" stroke-width="7" stroke-linecap="round"/><g fill="#1E4733"><path d="M 60 16 L 78 44 L 66 44 L 60 36 L 54 44 L 42 44 Z"/><path d="M 60 32 L 82 60 L 68 60 L 60 50 L 52 60 L 38 60 Z"/><path d="M 60 48 L 86 76 L 70 76 L 60 64 L 50 76 L 34 76 Z"/></g><rect x="56.5" y="76" width="7" height="26" rx="2" fill="#4A3B2A"/></svg>
+        <span class="wordmark"><span class="word-1">CEDAR</span><span class="word-2">ENERGY</span></span>
       </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Open menu">
+        <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 1h20M1 8h20M1 15h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="market-intelligence.html">Market Intelligence</a>
+        <a href="daily-report.html">Daily Fuel Report</a>
+        <a href="services.html">Services</a>
+        <a href="industries.html">Industries</a>
+        <a href="about.html">About</a>
+        <a href="insights.html">Insights</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <nav class="site-nav" aria-label="Primary">
-    <div class="container">
-      <ul>
-        <li><a href="index.html" class="active">Markets</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="services.html">Procurement Services</a></li>
-        <li><a href="about.html">About Us</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- Live futures ticker -->
-  <div class="tradingview-widget-container">
-    <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-    {
-      "symbols": [
-        {"proName": "TVC:USOIL", "title": "WTI Crude"},
-        {"proName": "CAPITALCOM:GASOLINE", "title": "Gasoline (RBOB)"},
-        {"proName": "CAPITALCOM:HEATINGOIL", "title": "ULSD / Heating Oil"},
-        {"proName": "CAPITALCOM:NATURALGAS", "title": "Natural Gas"}
-      ],
-      "showSymbolLogo": false,
-      "colorTheme": "light",
-      "isTransparent": true,
-      "displayMode": "adaptive",
-      "locale": "en"
-    }
-    </script>
-  </div>
-
-  <main class="container">
-
-    <h1 class="page-title">Markets</h1>
-    <p class="page-subtitle">Live energy futures, weekly Midwest retail prices, and the day's fuel market briefs — built for farm, co-op, and industrial fuel buyers.</p>
-
-    <!-- Daily brief -->
-    <div class="section-heading">
-      <h2>Daily Market Brief</h2>
-      <span class="note">AI-assisted news briefs — updated each trading day</span>
-    </div>
-    <div id="brief-list" class="brief-list">
-      <div class="card brief-card">
-        <p class="brief-body">Loading briefs…</p>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Midwest Energy Market Intelligence</span>
+        <h1>Independent Market Intelligence for Better Fuel Decisions</h1>
+        <p class="sub">Helping Midwest businesses make smarter diesel, gasoline, and propane purchasing decisions through market intelligence, procurement strategy, and risk management.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="contact.html">Schedule a Consultation</a>
+          <a class="btn btn-secondary" href="daily-report.html">Read Today's Market Update</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- line illustration: storage tanks, pipeline, price curve -->
+        <svg viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <rect x="24" y="24" width="392" height="252" rx="16" fill="#FFFFFF" stroke="#E4E7E2"/>
+          <path d="M56 208 L124 176 L188 190 L262 132 L330 148 L392 92" stroke="#1E4733" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="262" cy="132" r="5" fill="#A86A2A"/>
+          <circle cx="392" cy="92" r="5" fill="#A86A2A"/>
+          <path d="M56 240 h336" stroke="#E4E7E2" stroke-width="2"/>
+          <path d="M56 170 h336 M56 120 h336" stroke="#F0F1EC" stroke-width="2"/>
+          <!-- tanks -->
+          <g stroke="#4A5568" stroke-width="2.5">
+            <rect x="52" y="286" width="52" height="34" rx="8"/>
+            <path d="M52 300 h52"/>
+            <rect x="118" y="278" width="62" height="42" rx="10"/>
+            <path d="M118 294 h62"/>
+            <circle cx="149" cy="272" r="4"/>
+          </g>
+          <!-- pipeline -->
+          <path d="M192 306 h96" stroke="#4A5568" stroke-width="2.5"/>
+          <path d="M214 306 v-10 M240 306 v-10 M266 306 v-10" stroke="#4A5568" stroke-width="2.5"/>
+          <!-- terminal building -->
+          <g stroke="#1E4733" stroke-width="2.5">
+            <path d="M300 320 v-34 h56 v34"/>
+            <path d="M300 296 l28 -16 28 16"/>
+            <path d="M318 320 v-14 h20 v14"/>
+          </g>
+          <path d="M36 320 h372" stroke="#4A5568" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
       </div>
     </div>
+  </section>
 
-    <!-- Futures charts -->
-    <div class="section-heading">
-      <h2>Energy Futures</h2>
-      <span class="note">Spot/CFD prices tracking NYMEX benchmarks · live via TradingView</span>
-    </div>
-    <div class="grid-2">
-      <div class="card chart-card">
-        <div class="tv-embed">
-          <div class="tradingview-widget-container" style="height:100%">
-            <div class="tradingview-widget-container__widget" style="height:100%"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-            {"symbol": "CAPITALCOM:HEATINGOIL", "width": "100%", "height": "100%", "locale": "en", "dateRange": "3M", "colorTheme": "light", "isTransparent": true, "autosize": true, "chartOnly": false}
-            </script>
+  <main>
+
+    <!-- Latest commentary + weekly outlook -->
+    <section class="section-tight">
+      <div class="container grid-2">
+        <div class="card reveal">
+          <span class="eyebrow">Latest Market Commentary</span>
+          <div id="latest-brief"><p style="color:var(--muted)">Loading…</p></div>
+          <p style="margin:14px 0 0"><a href="daily-report.html">All daily reports →</a></p>
+        </div>
+        <div class="card reveal">
+          <span class="eyebrow">Weekly Outlook</span>
+          <div id="weekly-outlook"><p style="color:var(--muted)">Loading…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Futures snapshot -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Current Futures Snapshot</span>
+          <h2>Benchmark energy markets</h2>
+          <p>Spot and CFD prices tracking the NYMEX benchmarks that drive Midwest rack values. Full charts on the <a href="market-intelligence.html">Market Intelligence</a> page.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card chart-card reveal"><div class="tv-embed" style="height:220px"><div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>{"symbol": "CAPITALCOM:HEATINGOIL", "width": "100%", "height": "100%", "locale": "en", "dateRange": "3M", "colorTheme": "light", "isTransparent": true, "autosize": true}</script></div></div></div>
+          <div class="card chart-card reveal"><div class="tv-embed" style="height:220px"><div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>{"symbol": "CAPITALCOM:GASOLINE", "width": "100%", "height": "100%", "locale": "en", "dateRange": "3M", "colorTheme": "light", "isTransparent": true, "autosize": true}</script></div></div></div>
+          <div class="card chart-card reveal"><div class="tv-embed" style="height:220px"><div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>{"symbol": "TVC:USOIL", "width": "100%", "height": "100%", "locale": "en", "dateRange": "3M", "colorTheme": "light", "isTransparent": true, "autosize": true}</script></div></div></div>
+          <div class="card chart-card reveal"><div class="tv-embed" style="height:220px"><div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>{"symbol": "CAPITALCOM:NATURALGAS", "width": "100%", "height": "100%", "locale": "en", "dateRange": "3M", "colorTheme": "light", "isTransparent": true, "autosize": true}</script></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regional basis -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Regional Basis</span>
+          <h2>Midwest vs. the U.S. average</h2>
+          <p>Where Midwest retail values sit relative to the national market, from official EIA weekly survey data.</p>
+        </div>
+        <div class="stat-tiles">
+          <div class="card stat-tile reveal" id="basis-diesel"><div class="label">On-Highway Diesel</div><div class="value" style="font-size:1rem;color:var(--muted)">Loading…</div></div>
+          <div class="card stat-tile reveal" id="basis-gasoline"><div class="label">Regular Gasoline</div><div class="value" style="font-size:1rem;color:var(--muted)">Loading…</div></div>
+          <div class="card stat-tile reveal" id="basis-propane"><div class="label">Residential Propane</div><div class="value" style="font-size:1rem;color:var(--muted)">Loading…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buying calendar -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Fuel Buying Calendar</span>
+          <h2>Seasonality at a glance</h2>
+          <p>Historical windows when Midwest buyers have typically found the most attractive forward pricing. Illustrative of seasonal patterns — not a recommendation for any specific purchase.</p>
+        </div>
+        <div class="card reveal">
+          <div class="calendar-wrap">
+            <div class="calendar" role="img" aria-label="Seasonal buying windows: propane strongest June through September; diesel February through March and June through July; gasoline February through April and September through October">
+              <div></div>
+              <div class="head">J</div><div class="head">F</div><div class="head">M</div><div class="head">A</div><div class="head">M</div><div class="head">J</div><div class="head">J</div><div class="head">A</div><div class="head">S</div><div class="head">O</div><div class="head">N</div><div class="head">D</div>
+              <div class="fuel">Propane</div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell shoulder"></div><div class="cell shoulder"></div><div class="cell win"></div><div class="cell win"></div><div class="cell win"></div><div class="cell win"></div><div class="cell shoulder"></div><div class="cell"></div><div class="cell"></div>
+              <div class="fuel">Diesel</div>
+              <div class="cell"></div><div class="cell win"></div><div class="cell win"></div><div class="cell shoulder"></div><div class="cell"></div><div class="cell win"></div><div class="cell win"></div><div class="cell shoulder"></div><div class="cell"></div><div class="cell"></div><div class="cell shoulder"></div><div class="cell"></div>
+              <div class="fuel">Gasoline</div>
+              <div class="cell shoulder"></div><div class="cell win"></div><div class="cell win"></div><div class="cell win"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell win"></div><div class="cell win"></div><div class="cell shoulder"></div><div class="cell"></div>
+            </div>
+          </div>
+          <div class="calendar-legend">
+            <span><i style="background:var(--green)"></i> Historically favorable contracting window</span>
+            <span><i style="background:#9DB8A6"></i> Transitional</span>
+            <span><i style="background:#ECEEE9"></i> Typically demand-season pricing</span>
           </div>
         </div>
       </div>
-      <div class="card chart-card">
-        <div class="tv-embed">
-          <div class="tradingview-widget-container" style="height:100%">
-            <div class="tradingview-widget-container__widget" style="height:100%"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-            {"symbol": "CAPITALCOM:GASOLINE", "width": "100%", "height": "100%", "locale": "en", "dateRange": "3M", "colorTheme": "light", "isTransparent": true, "autosize": true, "chartOnly": false}
-            </script>
-          </div>
-        </div>
-      </div>
-      <div class="card chart-card">
-        <div class="tv-embed">
-          <div class="tradingview-widget-container" style="height:100%">
-            <div class="tradingview-widget-container__widget" style="height:100%"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-            {"symbol": "TVC:USOIL", "width": "100%", "height": "100%", "locale": "en", "dateRange": "3M", "colorTheme": "light", "isTransparent": true, "autosize": true, "chartOnly": false}
-            </script>
-          </div>
-        </div>
-      </div>
-      <div class="card chart-card">
-        <div class="tv-embed">
-          <div class="tradingview-widget-container" style="height:100%">
-            <div class="tradingview-widget-container__widget" style="height:100%"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-            {"symbol": "CAPITALCOM:NATURALGAS", "width": "100%", "height": "100%", "locale": "en", "dateRange": "3M", "colorTheme": "light", "isTransparent": true, "autosize": true, "chartOnly": false}
-            </script>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <!-- EIA Midwest retail -->
-    <div class="section-heading">
-      <h2>Midwest Retail Prices</h2>
-      <span class="note">Weekly · U.S. EIA · PADD 2 (Midwest)</span>
-    </div>
-    <div class="grid-2">
-      <div class="card chart-card">
-        <h3>Midwest On-Highway Diesel</h3>
-        <p class="chart-sub">Retail price, $/gal · weekly</p>
-        <div class="eia-chart-wrap"><canvas id="chart-diesel"></canvas></div>
-        <p class="source-line">Source: U.S. Energy Information Administration, Gasoline &amp; Diesel Fuel Update</p>
+    <!-- Recent articles -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Recent Articles</span>
+          <h2>From the research desk</h2>
+        </div>
+        <div id="post-list" class="post-list" data-limit="3"></div>
+        <p style="margin-top:18px" class="reveal"><a href="insights.html">Browse all insights →</a></p>
       </div>
-      <div class="card chart-card">
-        <h3>Midwest Regular Gasoline</h3>
-        <p class="chart-sub">Retail price, $/gal · weekly</p>
-        <div class="eia-chart-wrap"><canvas id="chart-gasoline"></canvas></div>
-        <p class="source-line">Source: U.S. Energy Information Administration, Gasoline &amp; Diesel Fuel Update</p>
+    </section>
+
+    <!-- Industries served -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Industries Served</span>
+          <h2>Built for commercial fuel buyers</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card lift reveal"><h3>Agricultural Cooperatives</h3><p>Contract programs, storage strategy, and member pricing supported by independent market analysis.</p></div>
+          <div class="card lift reveal"><h3>Commercial Fleets</h3><p>Bulk and transport-load diesel programs benchmarked against rack and futures markets.</p></div>
+          <div class="card lift reveal"><h3>Manufacturing &amp; Industrial</h3><p>Process fuel and backup supply purchased on schedule and on strategy, not on habit.</p></div>
+          <div class="card lift reveal"><h3>Municipalities</h3><p>Documented, competitive procurement processes that stand up to board and public review.</p></div>
+          <div class="card lift reveal"><h3>Large Farms &amp; Food Processors</h3><p>Seasonal diesel and propane demand managed with forward contracts and timing discipline.</p></div>
+          <div class="card lift reveal"><h3>Construction &amp; Distribution</h3><p>Project fuel budgeting, supplier bids, and wholesale market visibility for distributors.</p></div>
+        </div>
+        <p style="margin-top:18px" class="reveal"><a href="industries.html">All industries →</a></p>
       </div>
-    </div>
-    <div class="card chart-card" style="margin-top:20px">
-      <h3>Midwest Residential Propane</h3>
-      <p class="chart-sub">Retail price, $/gal · weekly during heating season (Oct–Mar)</p>
-      <div class="eia-chart-wrap"><canvas id="chart-propane"></canvas></div>
-      <p class="source-line">Source: U.S. Energy Information Administration, Weekly Heating Oil &amp; Propane Prices</p>
-    </div>
+    </section>
+
+    <!-- Why Cedar Energy -->
+    <section class="section">
+      <div class="container grid-2" style="align-items:center">
+        <div class="reveal">
+          <span class="eyebrow">Why Cedar Energy</span>
+          <h2>Independent by design</h2>
+          <ul class="value-list">
+            <li><span><strong>Independent.</strong> Cedar Energy sells no fuel and takes no supplier commissions. Our analysis serves the buyer's side of the transaction.</span></li>
+            <li><span><strong>Data-driven.</strong> Recommendations trace to futures markets, EIA survey data, and observed rack behavior — not intuition.</span></li>
+            <li><span><strong>Midwest-focused.</strong> Group 3 and Chicago markets, regional basis, and the seasonal patterns that matter between the Rockies and the Great Lakes.</span></li>
+            <li><span><strong>Accountable.</strong> Every published outlook stays on the record. Clients can judge our calls against the market.</span></li>
+          </ul>
+        </div>
+        <div class="card reveal" style="padding:34px">
+          <span class="eyebrow">Testimonials</span>
+          <div class="quote-card">
+            <p class="q">Client testimonials are being collected and will be published with permission.</p>
+            <p class="who">References available on request</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact band -->
+    <section>
+      <div class="container">
+        <div class="band reveal">
+          <h2>Discuss your fuel procurement strategy</h2>
+          <p>An initial consultation covers your volumes, current buying process, and where market intelligence can improve your cost basis.</p>
+          <div class="cta-row"><a class="btn btn-primary" href="contact.html">Schedule a Consultation</a></div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-brand">Midwest Fuel Report</div>
-      <div>A publication of Beer Energy Procurement Advisory · <a href="services.html">Procurement Services</a> · <a href="about.html">About Us</a></div>
-      <p class="footer-disclaimer">
-        Market data shown is delayed or weekly and provided for informational purposes only. Nothing on this site
-        constitutes investment, trading, or purchasing advice; fuel purchasing decisions should reflect your own
-        operation's needs and risk tolerance. Futures data via TradingView; retail price data via the
-        U.S. Energy Information Administration. &copy; <span id="year"></span> Beer Energy Procurement Advisory.
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-line">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M 88 22 A 47 47 0 1 0 96 78" fill="none" stroke="#8AA08D" stroke-width="7" stroke-linecap="round"/><g fill="#FFFFFF"><path d="M 60 16 L 78 44 L 66 44 L 60 36 L 54 44 L 42 44 Z"/><path d="M 60 32 L 82 60 L 68 60 L 60 50 L 52 60 L 38 60 Z"/><path d="M 60 48 L 86 76 L 70 76 L 60 64 L 50 76 L 34 76 Z"/></g><rect x="56.5" y="76" width="7" height="26" rx="2" fill="#D9C7A9"/></svg>
+            <span class="name">CEDAR ENERGY</span>
+          </div>
+          <p class="footer-tag">Market intelligence. Better fuel decisions. Independent research and procurement advisory for Midwest fuel buyers.</p>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="market-intelligence.html">Market Intelligence</a></li>
+            <li><a href="daily-report.html">Daily Fuel Report</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="about.html">About Cedar Energy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:beeralex66@gmail.com">beeralex66@gmail.com</a></li>
+            <li>Serving buyers across the U.S. Midwest</li>
+            <li><a href="contact.html">Schedule a consultation</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-legal">
+        Cedar Energy provides market information and advisory services related to physical fuel procurement. Content on this site is for informational purposes only and does not constitute investment, trading, or legal advice. Futures data via TradingView; survey price data via the U.S. Energy Information Administration. &copy; <span id="year"></span> Cedar Energy. All rights reserved.
       </p>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/cedar.js"></script>
   <script src="assets/js/markets.js"></script>
+  <script src="assets/js/insights.js"></script>
 </body>
 </html>

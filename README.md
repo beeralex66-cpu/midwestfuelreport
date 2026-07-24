@@ -1,57 +1,59 @@
-# Midwest Fuel Report
+# Cedar Energy
 
-**midwestfuelreport.com** — daily Midwest gasoline, diesel & propane price report by **Beer Energy Procurement Advisory**.
+**Market Intelligence. Better Fuel Decisions.**
 
-A fully static site (no build step) designed for free hosting on **Cloudflare Pages**.
+Independent market intelligence and procurement advisory for Midwest buyers of diesel, gasoline, propane, and refined petroleum products.
 
-## Structure
+Static site (no build step), deployed as a Cloudflare Worker with static assets. Every push to `main` redeploys automatically.
 
-| Path | What it is |
-|---|---|
-| `index.html` | **Markets** — live NYMEX futures (TradingView), weekly EIA Midwest retail charts, daily briefs |
-| `blog.html` / `post.html` | **Blog** — post list and article renderer (markdown, client-side) |
-| `services.html` | **Procurement Services** — placeholder ("Pending Development") |
-| `about.html` | **About Us** — placeholder ("Pending Development") |
-| `posts/` | Blog content: one `.md` file per post + `index.json` metadata |
-| `data/briefs.json` | Daily market briefs shown on the Markets page |
-| `assets/js/config.js` | EIA API key + chart series configuration |
+## Pages
 
-## How to publish a blog post
+| File | Nav label | Purpose |
+|---|---|---|
+| `index.html` | Home | Hero, latest commentary, futures snapshot, regional basis, buying calendar, articles, industries, why Cedar, contact band |
+| `market-intelligence.html` | Market Intelligence | Ticker, futures charts, weekly EIA Midwest retail charts, basis tiles |
+| `daily-report.html` | Daily Fuel Report | Archive of daily market commentary + weekly outlook |
+| `services.html` | Services | Market intelligence and procurement advisory offerings |
+| `industries.html` | Industries | The nine client segments served |
+| `about.html` | About | Firm description, values, coverage |
+| `insights.html` + `post.html` | Insights | Research note index and article renderer |
+| `contact.html` | Contact | Consultation inquiry form (mailto-based) |
+| `blog.html` | — | Redirect to `insights.html` for legacy links |
 
-1. Write the post as markdown and save it as `posts/YYYY-MM-DD-your-slug.md`
-   (lowercase letters, numbers, and hyphens only in the filename).
-2. Add an entry to the **top** of `posts/index.json`:
-   ```json
-   {
-     "slug": "YYYY-MM-DD-your-slug",
-     "title": "Post title",
-     "date": "YYYY-MM-DD",
-     "category": "Diesel",
-     "excerpt": "One or two sentences shown on the blog list page."
-   }
-   ```
-3. Commit and push — Cloudflare Pages redeploys automatically.
+## Updating content
 
-## How to update the daily brief
+**Daily market commentary** — edit `data/briefs.json`, newest first. Shown on the home page (latest only) and `daily-report.html` (full list).
 
-Edit `data/briefs.json` (newest entry first, max 5 shown). Each entry:
-`{"date": "July 8, 2026", "title": "…", "body": "…"}`.
-This file is the hook point for future AI automation — a scheduled job can regenerate it and push.
+```json
+[{"date": "July 24, 2026", "title": "Headline", "body": "Commentary paragraph."}]
+```
 
-## Activate the EIA retail charts
+**Weekly outlook** — edit `data/outlook.json`: `{"week": "July 20, 2026", "title": "...", "summary": "..."}`.
 
-1. Get a free API key: https://www.eia.gov/opendata/register.php
-2. Paste it into `EIA_API_KEY` in `assets/js/config.js` and push.
+**Insights articles** — save markdown as `posts/YYYY-MM-DD-slug.md` (lowercase, numbers, hyphens only), then add an entry to the top of `posts/index.json`:
 
-The diesel/gasoline/propane charts read official weekly **PADD 2 (Midwest)** retail prices from the EIA v2 API. Until a key is added, the cards show a setup note.
+```json
+{"slug": "YYYY-MM-DD-slug", "title": "...", "date": "YYYY-MM-DD", "category": "Diesel", "excerpt": "One or two sentences."}
+```
 
-## Deploy (Cloudflare Pages)
+## Market data
 
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
-2. Pick this repo. Framework preset: **None**. Build command: *(empty)*. Output directory: `/`.
-3. After the first deploy, go to the project's **Custom domains** tab and add `midwestfuelreport.com`.
+- **Futures** — TradingView free embeds. NYMEX continuous contracts (`CL1!`, `HO1!`) are **not** licensed for free embedding; the working symbols are `TVC:USOIL`, `CAPITALCOM:GASOLINE`, `CAPITALCOM:HEATINGOIL`, `CAPITALCOM:NATURALGAS`.
+- **Retail prices and basis** — U.S. EIA v2 API, PADD 2 (Midwest) weekly series. Key and series IDs live in `assets/js/config.js`. The key is public by necessity (client-side fetch); it is free and rate-limited, and can be regenerated at eia.gov.
+- Propane is surveyed only during the October–March heating season, so its chart and basis tile show the last in-season week during summer. This is expected.
 
-## Replace the placeholder logo
+## Architecture
 
-`assets/img/logo.svg` is a recreation. To use the original logo image, save it as
-`assets/img/logo.png` and swap the `src` in the header of each HTML page (4 files).
+- `assets/css/style.css` — the whole design system (tokens, layout, components). No framework.
+- `assets/js/cedar.js` — nav toggle, footer year, scroll reveals. Loaded on every page.
+- `assets/js/config.js` — EIA key and series configuration.
+- `assets/js/markets.js` — briefs, outlook, EIA charts, basis tiles. Each block no-ops if its target element is absent.
+- `assets/js/insights.js` — article list and article renderer.
+
+Scroll reveals are opt-in: `.reveal` elements are visible by default and only take the hidden start state after JavaScript confirms `IntersectionObserver` support, with a 2.5s safety net. Content can never be trapped invisible.
+
+## Deploy
+
+`wrangler.jsonc` claims the Worker name `midwestfuelreport`; Cloudflare Workers Builds runs `npx wrangler deploy` on each push. Live at https://midwestfuelreport.beeralex66.workers.dev.
+
+To attach a custom domain: Cloudflare dashboard → Workers & Pages → the Worker → Settings → Domains & Routes → Add custom domain.

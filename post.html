@@ -3,57 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Midwest Fuel Report</title>
-  <meta name="description" content="Market commentary on Midwest diesel, gasoline, and propane prices from the Midwest Fuel Report.">
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <title>Cedar Energy — Insights</title>
+  <meta name="description" content="Research notes and market commentary from Cedar Energy.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/img/logo.svg" alt="Midwest Fuel Report logo">
-        <span>
-          <span class="brand-name">Midwest <span class="green">Fuel</span> Report</span>
-          <div class="brand-tag">Beer Energy Procurement Advisory</div>
-        </span>
+      <a class="brand" href="index.html" aria-label="Cedar Energy home">
+        <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><path d="M 88 22 A 47 47 0 1 0 96 78" fill="none" stroke="#6E7B74" stroke-width="7" stroke-linecap="round"/><g fill="#1E4733"><path d="M 60 16 L 78 44 L 66 44 L 60 36 L 54 44 L 42 44 Z"/><path d="M 60 32 L 82 60 L 68 60 L 60 50 L 52 60 L 38 60 Z"/><path d="M 60 48 L 86 76 L 70 76 L 60 64 L 50 76 L 34 76 Z"/></g><rect x="56.5" y="76" width="7" height="26" rx="2" fill="#4A3B2A"/></svg>
+        <span class="wordmark"><span class="word-1">CEDAR</span><span class="word-2">ENERGY</span></span>
       </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Open menu">
+        <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 1h20M1 8h20M1 15h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="market-intelligence.html">Market Intelligence</a>
+        <a href="daily-report.html">Daily Fuel Report</a>
+        <a href="services.html">Services</a>
+        <a href="industries.html">Industries</a>
+        <a href="about.html">About</a>
+        <a href="insights.html" class="active">Insights</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <nav class="site-nav" aria-label="Primary">
-    <div class="container">
-      <ul>
-        <li><a href="index.html">Markets</a></li>
-        <li><a href="blog.html" class="active">Blog</a></li>
-        <li><a href="services.html">Procurement Services</a></li>
-        <li><a href="about.html">About Us</a></li>
-      </ul>
-    </div>
-  </nav>
-
   <main class="container">
-    <article class="post-article" id="post-article" style="margin-top:36px">
-      <p style="color:var(--ink-muted)">Loading post…</p>
+    <article class="post-article" id="post-article">
+      <p style="color:var(--muted)">Loading…</p>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-brand">Midwest Fuel Report</div>
-      <div>A publication of Beer Energy Procurement Advisory · <a href="services.html">Procurement Services</a> · <a href="about.html">About Us</a></div>
-      <p class="footer-disclaimer">
-        Commentary is provided for informational purposes only and is not investment, trading, or purchasing advice.
-        &copy; <span id="year"></span> Beer Energy Procurement Advisory.
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-line">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M 88 22 A 47 47 0 1 0 96 78" fill="none" stroke="#8AA08D" stroke-width="7" stroke-linecap="round"/><g fill="#FFFFFF"><path d="M 60 16 L 78 44 L 66 44 L 60 36 L 54 44 L 42 44 Z"/><path d="M 60 32 L 82 60 L 68 60 L 60 50 L 52 60 L 38 60 Z"/><path d="M 60 48 L 86 76 L 70 76 L 60 64 L 50 76 L 34 76 Z"/></g><rect x="56.5" y="76" width="7" height="26" rx="2" fill="#D9C7A9"/></svg>
+            <span class="name">CEDAR ENERGY</span>
+          </div>
+          <p class="footer-tag">Market intelligence. Better fuel decisions. Independent research and procurement advisory for Midwest fuel buyers.</p>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="market-intelligence.html">Market Intelligence</a></li>
+            <li><a href="daily-report.html">Daily Fuel Report</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="about.html">About Cedar Energy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:beeralex66@gmail.com">beeralex66@gmail.com</a></li>
+            <li>Serving buyers across the U.S. Midwest</li>
+            <li><a href="contact.html">Schedule a consultation</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-legal">
+        Cedar Energy provides market information and advisory services related to physical fuel procurement. Content on this site is for informational purposes only and does not constitute investment, trading, or legal advice. Futures data via TradingView; survey price data via the U.S. Energy Information Administration. &copy; <span id="year"></span> Cedar Energy. All rights reserved.
       </p>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-  <script src="assets/js/blog.js"></script>
+  <script src="assets/js/cedar.js"></script>
+  <script src="assets/js/insights.js"></script>
 </body>
 </html>

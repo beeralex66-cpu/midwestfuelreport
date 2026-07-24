@@ -1,20 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Midwest Fuel Report logo">
-  <defs>
-    <clipPath id="circleClip"><circle cx="60" cy="60" r="52"/></clipPath>
-  </defs>
-  <!-- circle arc (open at lower right, like a swoosh) -->
-  <path d="M 96 24 A 52 52 0 1 0 104 76" fill="none" stroke="#16325C" stroke-width="9" stroke-linecap="round"/>
-  <g clip-path="url(#circleClip)">
-    <!-- rising bars -->
-    <rect x="34" y="58" width="13" height="34" fill="#16325C"/>
-    <rect x="52" y="44" width="13" height="48" fill="#16325C"/>
-    <rect x="70" y="30" width="13" height="62" fill="#16325C"/>
-    <!-- field rows -->
-    <path d="M 8 96 Q 60 76 112 96 L 112 120 L 8 120 Z" fill="#3D7A1F"/>
-    <path d="M 8 104 Q 60 86 112 104" fill="none" stroke="#FFFFFF" stroke-width="3"/>
-    <path d="M 8 112 Q 60 96 112 112" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Cedar Energy mark">
+  <!-- open circle, gap at upper-right -->
+  <path d="M 88 22 A 47 47 0 1 0 96 78" fill="none" stroke="#6E7B74" stroke-width="7" stroke-linecap="round"/>
+  <!-- cedar tree -->
+  <g fill="#1E4733">
+    <path d="M 60 16 L 78 44 L 66 44 L 60 36 L 54 44 L 42 44 Z"/>
+    <path d="M 60 32 L 82 60 L 68 60 L 60 50 L 52 60 L 38 60 Z"/>
+    <path d="M 60 48 L 86 76 L 70 76 L 60 64 L 50 76 L 34 76 Z"/>
   </g>
-  <!-- growth arrow -->
-  <path d="M 22 74 L 44 56 L 54 64 L 86 32" fill="none" stroke="#3D7A1F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M 72 28 L 90 28 L 90 46" fill="none" stroke="#3D7A1F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="56.5" y="76" width="7" height="26" rx="2" fill="#4A3B2A"/>
 </svg>

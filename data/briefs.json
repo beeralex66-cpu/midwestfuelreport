@@ -1,12 +1,12 @@
 [
   {
-    "date": "July 8, 2026",
-    "title": "Sample brief: diesel steady as harvest demand builds",
-    "body": "This is a sample market brief showing the format. Each trading day, a short AI-assisted note on diesel, gasoline, and propane will appear here — what moved, why it matters to Midwest buyers, and what to watch next. Replace or automate entries in data/briefs.json."
+    "date": "July 24, 2026",
+    "title": "Diesel firms on harvest positioning; propane pre-buy season nears its close",
+    "body": "Sample entry — replace with the day's commentary. Midwest diesel values continue to firm as elevators and fleets position ahead of harvest, while summer propane contract offers are approaching their seasonal expiration. Cedar Energy's daily report covers what moved, why, and what it means for buyers with open positions."
   },
   {
-    "date": "July 7, 2026",
-    "title": "Sample brief: propane pre-buy window in focus",
-    "body": "Second sample entry. Summer is historically when Midwest propane contract offers are most attractive; this space will track Mont Belvieu and Conway spot values against retail contract pricing as the season develops."
+    "date": "July 23, 2026",
+    "title": "Crude range-bound; Midwest gasoline basis narrows against the U.S. average",
+    "body": "Sample entry — replace with the day's commentary. WTI held its recent range as Group 3 and Chicago gasoline differentials narrowed. Buyers with flexibility on timing saw better rack values midweek across most Midwest terminals."
   }
 ]
