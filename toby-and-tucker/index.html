@@ -141,12 +141,12 @@ const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return'#'+A.map((v,i)=>Math.round(v+
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 const GROUPS=[
- ['scene','Scene',[['auto','Auto'],['walk','Prairie walk'],['fire','By the fire'],['dock','Dock fishing'],['tailgate','Tailgate'],['motel','Motel night']]],
+ ['scene','Scene',[['auto','Auto'],['walk','Prairie walk'],['fire','By the fire'],['dock','Dock fishing'],['canoe','Canoe'],['tailgate','Tailgate'],['motel','Motel night']]],
  ['scene','Hunts',[['hunt','Pheasants'],['grouse','Montana sharptails'],['woods','Ruffed grouse'],['duck','Duck blind']]],
  ['wx','Weather',[['live','Live'],['clear','Sunny'],['cloudy','Cloudy'],['rain','Rain'],['snow','Snow']]],
  ['time','Time',[['now','Now'],['dawn','Sunrise'],['day','Midday'],['dusk','Sunset'],['night','Night']]],
  ['season','Season',[['now','Now'],['spring','Spring'],['summer','Summer'],['fall','Fall'],['winter','Winter']]]];
-const NAMES={walk:'prairie walk',fire:'by the fire',hunt:'pheasants in a snowy cattail marsh',dock:'dock fishing',grouse:'sharptails on Montana grassland',woods:'ruffed grouse in the aspens',duck:'duck blind in the swamp',tailgate:'tailgate after the hunt',motel:'motel night on a hunting trip'};
+const NAMES={walk:'prairie walk',fire:'by the fire',hunt:'pheasants in a snowy cattail marsh',dock:'dock fishing',grouse:'sharptails on Montana grassland',woods:'ruffed grouse in the aspens',duck:'duck blind in the swamp',tailgate:'tailgate after the hunt',canoe:'canoe on the lake',motel:'motel night on a hunting trip'};
 const TIMES={dawn:'sunrise',day:'midday',dusk:'sunset',night:'night'};
 const SKY={night:['#0a1230','#26345e'],dawn:['#6f86c2','#f7b48a'],day:['#4b93d8','#c2e2f6'],dusk:['#2d3c78','#f28a4a']};
 const GREY={night:['#12161d','#262c36'],dawn:['#8b91a2','#cdbcb2'],day:['#97a3af','#d6dce2'],dusk:['#565b70','#b98c7a']};
@@ -182,12 +182,12 @@ function resolve(){
   else if(time==='dusk'&&(season==='fall'||m===11||m===0)){scene='tailgate';why='end of a hunting day'}
   else if((wx==='snow'||season==='winter')&&(m>=9||m===0)){scene='hunt';why='pheasant season'}
   else if(season==='fall'){scene=now.getDate()%2?'grouse':'woods';why='bird season'}
-  else if(season==='summer'){scene='dock';why='summer day'}
+  else if(season==='summer'){scene=now.getDate()%2?'canoe':'dock';why='summer day'}
   else{scene='walk';why='nice enough for a walk'}
  }
  if(scene==='hunt'){season='winter';if(sel.wx==='live')wx='snow';if(time==='night')time='dusk'}
  if(scene==='grouse'||scene==='woods'||scene==='duck'){if(sel.season==='now')season='fall';if(time==='night')time=scene==='duck'?'dawn':'dusk'}
- if(scene==='dock'){if(season==='winter')season='summer';if(wx==='snow')wx='clear'}
+ if(scene==='dock'||scene==='canoe'){if(season==='winter')season='summer';if(wx==='snow')wx='clear'}
  return{scene,time,season,wx,why,m};
 }
 function status(c){
@@ -574,6 +574,46 @@ SC.motel=c=>{
    const u=(t-3)/3.5;tv.setAttribute('transform',u>0&&u<1?`translate(${f1(TX-TW/2-30+(TW+60)*u)},${f1(438+TW*.4-TW*.25*u)})`:'translate(-400,0)');
    if(t>4.2&&t<6&&said!==Math.floor(st/L)){said=Math.floor(st/L);say('Woof!',D.toby.x+80,BT-120,1.3)}}}};
 
+SC.canoe=c=>{
+ const X=u=>c.V.cx+(u-.5)*c.V.w,WY=716,k=Math.min(1.15,c.V.w/560),A=c.V.w*.2;
+ let s=sky(c,470);
+ if(c.season!=='winter')s+=trees(478,c.season,mix('#2a3a2c',c.skyB,.3),18,70,60);
+ s+=pines(476,mix('#24402f',c.skyB,c.time==='day'?.3:.15),12);
+ s+=`<g transform="translate(${f1(X(.14))},472)"><rect x="-26" y="-30" width="52" height="30" fill="#7a4a2a"/><path d="M-32,-30L0,-52L32,-30Z" fill="#3a2a22"/><rect x="-6" y="-16" width="12" height="16" fill="#f2c46a" opacity="${c.time==='night'||c.time==='dusk'?1:.35}"/></g>`;
+ const wt=mix(c.skyB,'#2c6b86',.45),wb=mix('#173c52',c.skyT,.2);
+ s+=`<defs><linearGradient id="wG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wt}"/><stop offset="1" stop-color="${wb}"/></linearGradient></defs><rect x="-60" y="472" width="1720" height="450" fill="url(#wG)"/>`;
+ if(c.cl<.7){const sx=c.time==='dawn'?330:c.time==='night'?1220:c.time==='dusk'?1160:1240,col=c.time==='night'?'#e8ecff':'#fff1c8';srand(5);
+  for(let i=0;i<14;i++)s+=`<ellipse class="glint" style="animation-delay:-${f1(rnd()*2)}s" cx="${f1(sx+(rnd()-.5)*40)}" cy="${f1(490+i*28+rnd()*10)}" rx="${f1(30+i*4)}" ry="2.5" fill="${col}" opacity=".55"/>`}
+ s+=`<g transform="translate(${f1(X(.92))},590)"><ellipse rx="22" ry="7" fill="#15181c"/><path d="M14,-2q4,-12 12,-10q6,2 2,6l-6,4z" fill="#15181c"/><path d="M-12,-3h6M-2,-4h6M6,-3h5" stroke="#fff" stroke-width="2"/></g>`;
+ s+=`<ellipse id="splash" class="rip" cx="0" cy="0" rx="26" ry="7" fill="none" stroke="#fff" stroke-width="2.5" style="display:none"/><g id="fish" style="display:none"><path d="M-14,0L-26,-9L-26,9Z" fill="#5d8540"/><ellipse rx="17" ry="11" fill="#6f9a4a"/><ellipse cx="4" cy="4" rx="10" ry="5" fill="#e8933a"/><circle cx="11" cy="-2" r="2" fill="#111"/></g>`;
+ const mid=mix(wt,wb,.5);
+ s+=`<g id="canoe"><g id="cflip"><ellipse cx="0" cy="22" rx="210" ry="12" fill="#0c2433" opacity=".3"/><path d="M-200,8L-330,-2M-200,12L-330,26" stroke="#fff" stroke-width="2" opacity=".35"/>
+  <clipPath id="cnC"><rect x="-320" y="-420" width="640" height="428"/></clipPath>
+  <g clip-path="url(#cnC)"><g transform="translate(-118,89)">${personSVG('paddler','fisher')}</g>${dogSVG('toby')}${dogSVG('tucker')}</g>
+  <path d="M-196,-40Q-186,-12 -150,4Q-60,18 0,18Q60,18 150,4Q186,-12 196,-40Q160,-18 0,-14Q-160,-18 -196,-40Z" fill="#2f5d3a"/>
+  <path d="M-196,-40Q-160,-18 0,-14Q160,-18 196,-40" stroke="#c9a46a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-150,-2Q0,10 150,-2" stroke="#3f7a4c" stroke-width="3" fill="none"/>
+  <rect x="-205" y="6" width="410" height="26" fill="${mid}" opacity=".6"/>
+  <g id="pad"><path d="M0,0L0,150" stroke="#b08850" stroke-width="5" stroke-linecap="round"/><ellipse cx="0" cy="160" rx="9" ry="26" fill="#b08850"/><path d="M-6,-4h12" stroke="#7a5a32" stroke-width="6" stroke-linecap="round"/></g>
+ </g></g>`;
+ s+=`<g id="actors"></g>`;
+ srand(15);for(let i=0;i<6;i++){const x=rnd()*1600,y=840+rnd()*60;s+=`<path d="M${f1(x)},${f1(y)}m-20,0a20,7 0 1,0 40,0a20,7 0 1,0 -40,0" fill="#4f8a3a"/>`}
+ s+=shade(c)+topSky(c)+'<g id="top"></g>';
+ let cn,cf,pad,fish,spl,said=-1,saidL=-1;
+ return{svg:s,init(){cn=document.getElementById('canoe');cf=document.getElementById('cflip');pad=document.getElementById('pad');fish=document.getElementById('fish');spl=document.getElementById('splash');
+  bind(D.toby,'dog');bind(D.tucker,'dog');const P={id:'paddler'};bind(P,'person');setPose(P,'stand');
+  D.toby.x=-14;D.toby.y=8;D.toby.s=.85;D.tucker.x=104;D.tucker.y=16;D.tucker.s=.8;for(const a of [D.toby,D.tucker]){a.dir=1;a.zz=null}
+  this.update(0,reduce?3:0)},
+  update(dt,t){const L=24,ph=2*Math.PI*t/L,cx=c.V.cx-A*Math.cos(ph),v=Math.sin(ph),dir=v>=0?1:-1,y=WY+Math.sin(st*1.6)*2.5;
+   cn.setAttribute('transform',`translate(${f1(cx)},${f1(y)}) rotate(${f1(Math.sin(st*1.3)*1)}) scale(${f1(k)})`);cf.setAttribute('transform',`scale(${dir},1)`);
+   pad.setAttribute('transform',`translate(-90,-37) rotate(${f1(-15+35*Math.sin(st*2.6)*Math.min(1,Math.abs(v)*2))})`);
+   const tt=t%12,ev=Math.floor(t/12);
+   setPose(D.tucker,tt>5.4&&tt<8.6?'point':tt>8.6&&tt<10?'stand happy':'stand');setPose(D.toby,tt>6&&tt<9?'sit look':tt>9&&tt<10.5?'sit happy':'sit');place(D.tucker);place(D.toby);
+   const fx0=cx+dir*k*330,u=(tt-6.4)/.9;
+   if(u>0&&u<1){fish.style.display='';fish.setAttribute('transform',`translate(${f1(fx0+dir*80*u)},${f1(WY+10-110*Math.sin(Math.PI*u))}) rotate(${f1(dir*(-50+100*u))}) scale(${dir},1)`)}else fish.style.display='none';
+   if(tt>6.2&&tt<9){spl.style.display='';spl.setAttribute('cx',f1(fx0+dir*(tt>7.3?80:0)));spl.setAttribute('cy',f1(WY+12))}else spl.style.display='none';
+   if(tt>7&&said!==ev){said=ev;say('Woof!',cx+dir*k*130,WY-k*150,1.2)}
+   if(t>16&&t<17&&saidL!==Math.floor(st/L)){saidL=Math.floor(st/L);say('Ooo-wee-ooo',X(.92),540,1.6)}}}};
+
 /* ---------- precipitation ---------- */
 function initFx(c){
  const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(V.W*dpr);cv.height=Math.round(V.H*dpr);cx2.setTransform(dpr,0,0,dpr,0,0);
@@ -607,7 +647,7 @@ function frame(now){
   bubbles=bubbles.filter(b=>{b.t-=dt;if(b.t<=0){b.g.remove();return false}b.g.style.opacity=Math.min(1,b.t*3);return true})}
  requestAnimationFrame(frame)}
 sv.addEventListener('click',e=>{const el=e.target.closest('.dog');if(!el||!scene)return;const a=D[el.id];a.happyT=1.6;a.tagT=3;
- say(DOGS[el.id].bark,a.x+a.dir*90*a.s,a.y-170*a.s,1.4);if(scene.tap)scene.tap(a);if(reduce)setPose(a,a.cls.split(' ').slice(1).filter(x=>x!=='happy'&&x!=='showtag').join(' ')+' showtag')});
+ const bb=el.getBoundingClientRect(),pt=new DOMPoint(bb.x+bb.width*(a.dir>0?.75:.25),bb.y).matrixTransform(sv.getScreenCTM().inverse());say(DOGS[el.id].bark,pt.x,pt.y-6,1.4);if(scene.tap)scene.tap(a);if(reduce)setPose(a,a.cls.split(' ').slice(1).filter(x=>x!=='happy'&&x!=='showtag').join(' ')+' showtag')});
 let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{const v=vis();if(!V||Math.abs(v.W-V.W)>4||Math.abs(v.H-V.H)>4)build()},180)}).observe(stage);
 setInterval(()=>{if(cur&&key(resolve())!==key(cur))build()},60000);
 
@@ -618,7 +658,8 @@ function iconKind(i){
  if([15,16,17,41,42].includes(i))return'storm';if([12,13,14,18,39,40].includes(i))return'rain';if([19,20,21,22,23,24,25,26,29,43,44].includes(i))return'snow';return'partly'}
 function apply(p,loc){
  const cc=p&&p.currentConditions;if(!cc)return;const t=Number(cc.temperatureValue);
- const nl={kind:iconKind(Number(cc.iconCode)),temp:isFinite(t)?t:null,phrase:String(cc.phrase||'').slice(0,40),place:String((p.location&&p.location.localizedName)||loc.name||loc.q).slice(0,40)};
+ setLive({kind:iconKind(Number(cc.iconCode)),temp:isFinite(t)?t:null,phrase:String(cc.phrase||'').slice(0,40),place:String((p.location&&p.location.localizedName)||loc.name||loc.q).slice(0,40)})}
+function setLive(nl){
  const was=live;live=nl;note('');
  if(!was||was.kind!==nl.kind||key(resolve())!==key(cur))build();else status(cur)}
 function fail(e){
@@ -634,11 +675,25 @@ async function loadLoc(loc){
   if(unwatch)unwatch();
   unwatch=M.watchTool('AccuWeather','widgets-current-claude',{queryParams:{locationKey:loc.key,unit:'imperial'}},ev=>{if(ev.type==='data')apply(ev.result&&ev.result.payload,loc);else fail(ev.error)},{refetchInterval:1800000,cache:{staleTime:900000,gcTime:3600000}});
  }catch(e){fail(e)}}
-$('#locf').addEventListener('submit',e=>{e.preventDefault();const q=$('#loc').value.trim();if(!q&&!M)return;
+/* free fallback for the plain website: Open-Meteo, no key */
+const WMO=c=>c<=1?'clear':c===2?'partly':c===3?'cloudy':c===45||c===48?'fog':c>=95?'storm':(c>=71&&c<=77)||c===85||c===86?'snow':c>=51?'rain':'partly';
+const WPH=c=>c===0?'Clear':c===1?'Mostly clear':c===2?'Partly cloudy':c===3?'Cloudy':c===45||c===48?'Fog':c>=95?'Thunderstorms':c>=85?'Snow showers':c>=80?'Rain showers':c>=71?'Snow':c>=66?'Freezing rain':c>=61?'Rain':c>=56?'Freezing drizzle':c>=51?'Drizzle':'Fair';
+let omT=0;
+async function om(q){
+ try{
+  let g=store.get('omloc',null);
+  if(!g||g.q!==q){const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+encodeURIComponent(q));const j=await r.json();const f=j&&j.results&&j.results[0];
+   if(!f){note(`Couldn’t find “${q}”. Try a city name.`);return}g={q,lat:Number(f.latitude),lon:Number(f.longitude),name:String(f.name)+(f.admin1?', '+String(f.admin1):'')};store.set('omloc',g)}
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${g.lat}&longitude=${g.lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit`);const j=await r.json();const cc=j&&j.current;
+  if(!cc)throw 0;const code=Number(cc.weather_code);setLive({kind:WMO(code),temp:Number(cc.temperature_2m),phrase:WPH(code),place:g.name.slice(0,40)});
+  clearTimeout(omT);omT=setTimeout(()=>om(q),1800000);
+ }catch(e){note('Live weather is off in this view; pick the weather with the buttons.')}}
+$('#locf').addEventListener('submit',e=>{e.preventDefault();const q=$('#loc').value.trim();
+ if(!M){if(q)om(q);return}
  const old=store.get('loc',{q:'Minneapolis'});loadLoc(q&&q!==old.q?{q}:old)});
 const loc0=store.get('loc',{q:'Minneapolis'});$('#loc').value=loc0.q;
 build();if(!reduce)requestAnimationFrame(frame);
-(window.claude&&window.claude.use?window.claude.use('mcp'):Promise.resolve(null)).then(m=>{M=m;if(!M){note('Live weather is off in this view; pick the weather with the buttons.');return}loadLoc(loc0)}).catch(()=>note('Live weather is off in this view; pick the weather with the buttons.'));
+(window.claude&&window.claude.use?window.claude.use('mcp'):Promise.resolve(null)).then(m=>{M=m;if(!M){om(loc0.q);return}loadLoc(loc0)}).catch(()=>om(loc0.q));
 }
 </script>
 </body>
