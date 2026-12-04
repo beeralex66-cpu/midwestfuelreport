@@ -74,6 +74,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--blaze);outline-
 .lie .head{transform:rotate(16deg)}
 .lie .tail{transform:rotate(-40deg)}
 .lie.up .head{transform:rotate(-6deg)}
+.lie.look .head{transform:rotate(-14deg)}
 .lie.wag .tail{animation:thump .3s ease-in-out infinite alternate}
 .sleep .eye{opacity:0}
 .sleep .shut,.sleep .zz{opacity:1}
@@ -94,6 +95,8 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--blaze);outline-
 .tw{animation:tw 3s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.25}}
 .glow{animation:glow 2.3s ease-in-out infinite alternate}
+.tvglow{animation:tvg 1.7s steps(3) infinite alternate}
+@keyframes tvg{from{opacity:.05}to{opacity:.11}}
 @keyframes glow{from{opacity:.62}to{opacity:.9}}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flame .45s ease-in-out infinite alternate}
 @keyframes flame{from{transform:scale(.92,.82)}to{transform:scale(1.04,1.1)}}
@@ -138,12 +141,12 @@ const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return'#'+A.map((v,i)=>Math.round(v+
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 const GROUPS=[
- ['scene','Scene',[['auto','Auto'],['walk','Prairie walk'],['fire','By the fire'],['dock','Dock fishing']]],
+ ['scene','Scene',[['auto','Auto'],['walk','Prairie walk'],['fire','By the fire'],['dock','Dock fishing'],['tailgate','Tailgate'],['motel','Motel night']]],
  ['scene','Hunts',[['hunt','Pheasants'],['grouse','Montana sharptails'],['woods','Ruffed grouse'],['duck','Duck blind']]],
  ['wx','Weather',[['live','Live'],['clear','Sunny'],['cloudy','Cloudy'],['rain','Rain'],['snow','Snow']]],
  ['time','Time',[['now','Now'],['dawn','Sunrise'],['day','Midday'],['dusk','Sunset'],['night','Night']]],
  ['season','Season',[['now','Now'],['spring','Spring'],['summer','Summer'],['fall','Fall'],['winter','Winter']]]];
-const NAMES={walk:'prairie walk',fire:'by the fire',hunt:'pheasants in a snowy cattail marsh',dock:'dock fishing',grouse:'sharptails on Montana grassland',woods:'ruffed grouse in the aspens',duck:'duck blind in the swamp'};
+const NAMES={walk:'prairie walk',fire:'by the fire',hunt:'pheasants in a snowy cattail marsh',dock:'dock fishing',grouse:'sharptails on Montana grassland',woods:'ruffed grouse in the aspens',duck:'duck blind in the swamp',tailgate:'tailgate after the hunt',motel:'motel night on a hunting trip'};
 const TIMES={dawn:'sunrise',day:'midday',dusk:'sunset',night:'night'};
 const SKY={night:['#0a1230','#26345e'],dawn:['#6f86c2','#f7b48a'],day:['#4b93d8','#c2e2f6'],dusk:['#2d3c78','#f28a4a']};
 const GREY={night:['#12161d','#262c36'],dawn:['#8b91a2','#cdbcb2'],day:['#97a3af','#d6dce2'],dusk:['#565b70','#b98c7a']};
@@ -173,9 +176,10 @@ function resolve(){
  if(scene==='auto'){
   const t=live?live.temp:null;
   if(wx==='rain'||wx==='storm'){scene='fire';why='rainy out'}
-  else if(time==='night'){scene='fire';why='after dark'}
+  else if(time==='night'){const trip=m>=9&&m<=11&&now.getDate()%2===0;scene=trip?'motel':'fire';why=trip?'hunting trip':'after dark'}
   else if(t!=null&&t<5){scene='fire';why='too cold out'}
   else if(season==='fall'&&time==='dawn'){scene='duck';why='ducks fly at first light'}
+  else if(time==='dusk'&&(season==='fall'||m===11||m===0)){scene='tailgate';why='end of a hunting day'}
   else if((wx==='snow'||season==='winter')&&(m>=9||m===0)){scene='hunt';why='pheasant season'}
   else if(season==='fall'){scene=now.getDate()%2?'grouse':'woods';why='bird season'}
   else if(season==='summer'){scene='dock';why='summer day'}
@@ -242,7 +246,7 @@ function shade(c){
 const DOGS={
  toby:{name:'Toby',bark:'Woof!',base:'#f4efe6',shade:'#d8cfc2',dark:'#4a2219',tick:'#6e3b2c',nose:'#3a1d16',collar:'#ff6b1a',ear:'M68,-118C55,-112 53,-86 59,-73C65,-64 78,-68 80,-81C82,-96 80,-112 68,-118Z',
   tail:'<path d="M-54,-80Q-70,-90 -84,-102" stroke="#4a2219" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-80,-99L-89,-107" stroke="#f4efe6" stroke-width="9" stroke-linecap="round"/>',
-  patches:'<ellipse cx="-8" cy="-88" rx="40" ry="17"/><ellipse cx="-52" cy="-72" rx="18" ry="22"/>',dots:22},
+  patches:'<ellipse cx="-14" cy="-92" rx="36" ry="12"/><ellipse cx="-6" cy="-68" rx="15" ry="13"/><ellipse cx="-50" cy="-72" rx="21" ry="23"/><ellipse cx="18" cy="-90" rx="7" ry="5"/>',dots:34},
  tucker:{name:'Tucker',bark:'Arf!',base:'#f8f3ec',shade:'#ddd5ca',dark:'#cf6f26',tick:'#dc8a4c',nose:'#b97a6c',collar:'#2f6fd1',ear:'M68,-118C58,-114 57,-96 61,-89C67,-84 77,-88 78,-97C79,-108 77,-116 68,-118Z',
   tail:'<path d="M-54,-80Q-62,-88 -70,-96" stroke="#cf6f26" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M-68,-94L-73,-99" stroke="#f8f3ec" stroke-width="8" stroke-linecap="round"/>',
   patches:'<ellipse cx="-4" cy="-87" rx="30" ry="14"/><ellipse cx="-46" cy="-75" rx="17" ry="21"/><ellipse cx="24" cy="-88" rx="11" ry="6"/>',dots:7}};
@@ -259,10 +263,10 @@ function dogSVG(id){
   <ellipse cx="-2" cy="-70" rx="58" ry="23" fill="${d.base}"/><ellipse cx="34" cy="-72" rx="24" ry="25" fill="${d.base}"/>
   <g clip-path="url(#cl-${id})"><g fill="${d.dark}">${d.patches}</g><g fill="${d.tick}">${dots}</g></g>
   <ellipse cx="50" cy="-92" rx="16" ry="25" transform="rotate(40 50 -92)" fill="${d.base}"/>
-  <path d="M41,-103L61,-80" stroke="${d.collar}" stroke-width="7" stroke-linecap="round"/>
+  <path d="M41,-103L61,-80" stroke="${d.collar}" stroke-width="7" stroke-linecap="round"/>${id==='tucker'?'<path d="M36,-97L56,-74" stroke="#ff6b1a" stroke-width="5" stroke-linecap="round"/>':''}
   <g class="head"><ellipse cx="80" cy="-106" rx="21" ry="18" fill="${d.dark}"/>
    <path d="M66,-122Q88,-127 101,-104L95,-99Q85,-114 66,-118Z" fill="${d.base}"/>
-   <ellipse cx="100" cy="-97" rx="16" ry="10" fill="${d.base}"/><ellipse cx="91" cy="-92" rx="8" ry="6" fill="${d.base}"/>
+   <ellipse cx="100" cy="-97" rx="16" ry="10" fill="${d.base}"/><ellipse cx="91" cy="-92" rx="8" ry="6" fill="${d.base}"/>${id==='toby'?`<g fill="${d.tick}"><circle cx="96" cy="-93" r="1.3"/><circle cx="101" cy="-91" r="1.2"/><circle cx="92" cy="-96" r="1.1"/></g>`:''}
    <path class="tongue" d="M104,-90q2,10 8,7q3,-3 1,-8z" fill="#e47482"/>
    <circle cx="115" cy="-100" r="5" fill="${d.nose}"/><path d="M104,-91q5,2 10,-1" stroke="#0005" stroke-width="1.5" fill="none"/>
    <g class="eye"><circle cx="87" cy="-108" r="3.2" fill="#1b0f0b"/><circle cx="88" cy="-109" r="1" fill="#fff"/></g>
@@ -276,15 +280,15 @@ function personSVG(id,kind){
  const leg=(x,c,b,cls)=>`<g transform="translate(${x},-95)"><g class="leg ${cls}"><rect x="-7" y="0" width="14" height="86" rx="6" fill="${c}"/><rect x="-8" y="80" width="24" height="15" rx="5" fill="${b}"/></g></g>`;
  const gun=`<path d="M14,-110L64,-222" stroke="#3a3a32" stroke-width="5" stroke-linecap="round"/><path d="M14,-110L2,-92" stroke="#5a4330" stroke-width="10" stroke-linecap="round"/>`;
  const gear=kind==='hunter'?`<path d="M-6,-166L-16,-92" stroke="#ff6b1a" stroke-width="9"/><rect x="-26" y="-120" width="34" height="28" rx="6" fill="#ff6b1a"/>${gun}`:kind==='blind'?gun:'';
- const hat=kind==='blind'?['#5a6544','#4a5438']:['#ff6b1a','#e85d10'];
+ const hat=kind==='blind'?['#5a6544','#4a5438']:['#ff6b1a','#e85d10'],cap=kind==='cap',top=cap?'#ff6b1a':'#5a6544',sleeve=cap?'#f06418':'#4d5739';
  return`<g class="person stand" id="${id}"><ellipse cx="0" cy="3" rx="34" ry="7" fill="#000" opacity=".2"/><g class="flip"><g class="bob">
  ${leg(-6,'#544a39','#2b2622','lbn')}${leg(7,'#665a45','#342d28','lfn')}
  <clipPath id="tc-${id}"><path d="M-22,-168Q0,-178 22,-168L20,-88Q0,-84 -20,-88Z"/></clipPath>
- <path d="M-22,-168Q0,-178 22,-168L20,-88Q0,-84 -20,-88Z" fill="#5a6544"/><g clip-path="url(#tc-${id})">${bl}</g>${gear}
+ <path d="M-22,-168Q0,-178 22,-168L20,-88Q0,-84 -20,-88Z" fill="${top}"/><g clip-path="url(#tc-${id})">${cap?'<rect x="-24" y="-174" width="48" height="16" fill="#6e6a4e"/><ellipse cx="-12" cy="-166" rx="6" ry="3" fill="#3f4a31"/><ellipse cx="6" cy="-164" rx="7" ry="3" fill="#8b8a62"/><ellipse cx="16" cy="-168" rx="4" ry="2.5" fill="#3f4a31"/>':bl}</g>${gear}
  <rect x="-8" y="-180" width="22" height="12" rx="5" fill="#9b6f6a"/>
  <circle cx="4" cy="-192" r="16" fill="#e8b596"/><circle cx="19" cy="-191" r="4" fill="#dca282"/><circle cx="12" cy="-195" r="1.8" fill="#2a1d16"/>
- <path d="M-13,-195Q-12,-218 4,-218Q20,-218 21,-197Z" fill="${hat[0]}"/><rect x="-14" y="-202" width="36" height="9" rx="4" fill="${hat[1]}"/>${kind==='blind'?`<path d="M18,-200h14" stroke="${hat[1]}" stroke-width="5" stroke-linecap="round"/>`:''}
- <path d="M2,-160L26,-128" stroke="#4d5739" stroke-width="13" stroke-linecap="round"/><circle cx="28" cy="-126" r="6" fill="#e8b596"/>
+ <path d="M-13,-195Q-12,-218 4,-218Q20,-218 21,-197Z" fill="${hat[0]}"/><rect x="-14" y="-202" width="36" height="9" rx="4" fill="${hat[1]}"/>${kind==='blind'||cap?`<path d="M18,-200h14" stroke="${hat[1]}" stroke-width="5" stroke-linecap="round"/>`:''}
+ <path d="M2,-160L26,-128" stroke="${sleeve}" stroke-width="13" stroke-linecap="round"/><circle cx="28" cy="-126" r="6" fill="#e8b596"/>
  </g></g></g>`}
 const BIRDS={
  pheasant:{body:'#b5562a',wf:'#7a5233',wn:'#c88a4a',call:'Cackle-cackle!',eye:36,tail:'<path d="M-18,2L-118,24L-115,14L-20,-8Z" fill="#a87a45"/><path d="M-40,4l-4,6M-58,8l-4,6M-76,12l-4,6M-94,16l-4,6" stroke="#4a3220" stroke-width="3"/>',
@@ -511,6 +515,64 @@ SC.fire=c=>{
  const sc=c.V.w<700?.85:1.05;
  return{svg:s,clip:'#win',init(){bind(D.toby,'dog');bind(D.tucker,'dog');D.toby.y=826;D.tucker.y=806;D.toby.s=D.tucker.s=sc;this.update(0,reduce?2:0)},
   update(dt,t){t%=L;runSeg(D.tucker,tuck,t,X);runSeg(D.toby,toby,t,X);sortActors()}}};
+
+SC.tailgate=c=>{
+ const X=u=>c.V.cx+(u-.5)*c.V.w,E=X(.5),G=782,snowy=c.season==='winter'||c.wx==='snow';
+ let s=sky(c,560);
+ s+=trees(566,'winter',mix('#3a3a40',c.skyB,.4),33,60,70);
+ s+=`<rect x="-60" y="560" width="1720" height="370" fill="${snowy?'#eef2f7':'#c9ad74'}"/>`;
+ srand(81);let stub='';for(let i=0;i<520;i++){const x=rnd()*1720-60,y=568+rnd()*340,h=3+(y-560)*.06;stub+=`M${f1(x)},${f1(y)}l${f1(rnd()*3-1.5)},${f1(-h)}`}
+ s+=`<path d="${stub}" stroke="${snowy?'#b8a483':'#a8884e'}" stroke-width="2" opacity=".7"/>`;
+ s+=`<path d="M${f1(X(.7))},575Q${f1(X(.75))},650 ${f1(X(.62))},700T${f1(X(.9))},930H${f1(X(1.15))}Q${f1(X(.92))},760 ${f1(X(.86))},690T${f1(X(.72))},575Z" fill="${snowy?'#d8dee6':'#9c8558'}" opacity=".55"/>`;
+ // truck in profile, nose left, open tailgate on the right
+ const nv='#1f2c48',hi='#33456b';
+ s+=`<ellipse cx="${f1(E-300)}" cy="${G+6}" rx="380" ry="16" fill="#000" opacity=".2"/>
+ <path d="M${f1(E-700)},740V650Q${f1(E-700)},628 ${f1(E-676)},626L${f1(E-560)},620L${f1(E-520)},540Q${f1(E-512)},528 ${f1(E-496)},528H${f1(E-330)}Q${f1(E-316)},528 ${f1(E-314)},542L${f1(E-306)},604H${f1(E)}V740Z" fill="${nv}"/>
+ <path d="M${f1(E-548)},614L${f1(E-512)},544H${f1(E-430)}V614Z" fill="#46597d"/><path d="M${f1(E-418)},614V544H${f1(E-332)}L${f1(E-324)},614Z" fill="#46597d"/>
+ <path d="M${f1(E-306)},604H${f1(E)}" stroke="${hi}" stroke-width="6"/><path d="M${f1(E-690)},676H${f1(E-10)}" stroke="${hi}" stroke-width="3"/>
+ <rect x="${f1(E-12)}" y="612" width="14" height="44" rx="3" fill="#d0302a"/><rect x="${f1(E-704)}" y="642" width="14" height="22" rx="3" fill="#f2e6b0"/>
+ ${[E-90,E-590].map(x=>`<circle cx="${f1(x)}" cy="${G-34}" r="56" fill="#0e1220"/><circle cx="${f1(x)}" cy="${G-34}" r="46" fill="#1a1a1a"/><circle cx="${f1(x)}" cy="${G-34}" r="24" fill="#9aa0a8"/><circle cx="${f1(x)}" cy="${G-34}" r="8" fill="#5a6068"/>`).join('')}
+ <path d="M${f1(E)},700H${f1(E+108)}V716H${f1(E)}Z" fill="${nv}"/><path d="M${f1(E)},700H${f1(E+108)}" stroke="${hi}" stroke-width="4"/><path d="M${f1(E-6)},640L${f1(E+100)},700" stroke="#8a9098" stroke-width="2"/>
+ <path d="M${f1(E-96)},${G-2}L${f1(E-62)},556" stroke="#6d6a52" stroke-width="8" stroke-linecap="round"/><path d="M${f1(E-96)},${G-2}L${f1(E-86)},700" stroke="#55523e" stroke-width="16" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="${f1(X(.86))}" cy="808" rx="24" ry="8" fill="#151515"/><ellipse cx="${f1(X(.86))}" cy="805" rx="17" ry="4" fill="#5d7a9a"/>`;
+ s+=`<g id="actors">${personSVG('hunter','cap')}${dogSVG('toby')}${dogSVG('tucker')}</g>`;
+ // bird line on the grass in front
+ const bx0=X(.2),step=Math.min(84,c.V.w*.075);let birds='';
+ ['pheasant','chukar','pheasant','hen','chukar','pheasant'].forEach((t,i)=>{const x=bx0+i*step,col=t==='chukar'?'#a7a29a':t==='hen'?'#a88a62':'#b5562a';
+  birds+=`<g transform="translate(${f1(x)},${i%2?806:800}) rotate(${i%2?-6:4})"><path d="M-14,2L${t==='pheasant'?'-86':'-34'},12L${t==='pheasant'?'-84':'-32'},4L-14,-6Z" fill="${t==='chukar'?'#8a7a64':'#a87a45'}"/><ellipse rx="20" ry="11" fill="${col}"/>${t==='chukar'?'<path d="M-6,-8v14M0,-8v14M6,-8v14" stroke="#2a2420" stroke-width="2"/>':''}<circle cx="22" cy="-3" r="7" fill="${t==='pheasant'?'#1f4d3a':t==='chukar'?'#d9d2c4':'#8a6a48'}"/>${t==='pheasant'?'<ellipse cx="24" cy="-3" rx="3.5" ry="4.5" fill="#c8202a"/><path d="M14,0q5,4 10,0" stroke="#fff" stroke-width="2.5" fill="none"/>':t==='chukar'?'<path d="M16,-8q6,8 12,2" stroke="#1b1410" stroke-width="2" fill="none"/>':''}<path d="M28,-4l7,2l-7,2z" fill="${t==='chukar'?'#d0402a':'#d9c79a'}"/></g>`});
+ s+=birds+tufts([c.V.x0+40,c.V.x1-50],912,snowy?'#a8916c':'#9a7a42',85,60)+shade(c)+topSky(c)+'<g id="top"></g>';
+ const b={x0:X(.6),x1:X(.94),y0:800,y1:826,s:1};let H,said=-1;
+ return{svg:s,init(){bind(D.toby,'dog');bind(D.tucker,'dog');H={id:'hunter',s:1.15,y:812,dir:1,x:X(.08)};bind(H,'person');H.tagT=0;setPose(H,'stand');place(H);
+  D.toby.x=E+56;D.toby.y=700;D.toby.s=.9;D.toby.dir=1;D.tucker.x=X(.75);D.tucker.y=812;D.tucker.s=1;D.tucker.dir=-1;D.tucker.mode='idle';D.tucker.pose='sit';D.tucker.t=reduce?1e9:2;
+  this.update(0,reduce?3:0)},
+  update(dt,t){const L=14,tt=t%L;setPose(D.toby,tt>4&&tt<7?'sit look':tt>9&&tt<11?'sit happy':'sit');D.toby.dir=tt>4&&tt<7?-1:1;place(D.toby);
+   if(tt>9&&said!==Math.floor(t/L)){said=Math.floor(t/L);say('Woof!',D.toby.x+70,540,1.3)}
+   wander(D.tucker,dt,b);sortActors()},tap(a){if(a===D.tucker){a.mode='idle';a.pose='sit';a.t=1.8}}}};
+
+SC.motel=c=>{
+ const X=u=>c.V.cx+(u-.5)*c.V.w,B0=X(.02),B1=X(.7),BT=640,TX=X(.86),TW=Math.min(250,c.V.w*.3),WX=X(.16),WW=Math.min(170,c.V.w*.2);
+ let s=`<defs><linearGradient id="winG" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="420"><stop offset="0" stop-color="${mix(SKY[c.time][0],GREY[c.time][0],CLOUD[c.wx])}"/><stop offset="1" stop-color="${mix(SKY[c.time][1],GREY[c.time][1],CLOUD[c.wx])}"/></linearGradient>
+  <linearGradient id="tvG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a62d8"/><stop offset="1" stop-color="#26339a"/></linearGradient><clipPath id="tvC"><rect x="${f1(TX-TW/2+8)}" y="438" width="${f1(TW-16)}" height="${f1(TW*.56-16)}"/></clipPath></defs>`;
+ s+=`<rect x="-60" y="-60" width="1720" height="760" fill="#e6dcb4"/><rect x="-60" y="-60" width="1720" height="70" fill="#efe9d6"/><circle cx="${f1(X(.45))}" cy="40" r="12" fill="#f6f4ee" stroke="#cfc9b8"/>`;
+ s+=`<rect x="-60" y="700" width="1720" height="230" fill="#7d6e5c"/>`;
+ s+=`<rect x="${f1(WX-WW/2)}" y="200" width="${f1(WW)}" height="220" fill="url(#winG)"/><rect id="win" x="${f1(WX-WW*.18)}" y="200" width="${f1(WW*.36)}" height="220" fill="none"/>
+  <path d="M${f1(WX-WW/2-20)},190h${f1(WW*.36+20)}v250h${f1(-WW*.36-20)}Z" fill="#8a5a3a"/><path d="M${f1(WX+WW*.14)},190h${f1(WW*.36+20)}v250h${f1(-WW*.36-20)}Z" fill="#8a5a3a"/><rect x="${f1(WX-WW/2-30)}" y="182" width="${f1(WW+60)}" height="10" fill="#5a3a22"/>`;
+ s+=`<rect x="${f1(X(.5)-46)}" y="250" width="92" height="330" fill="#141414"/><rect x="${f1(X(.5)-36)}" y="260" width="72" height="310" fill="#c8b98e"/><rect x="${f1(X(.5)-36)}" y="400" width="72" height="170" fill="#c98a3a"/><path d="M${f1(X(.5)-10)},340l-12,24h24z" fill="#f2ead2"/><rect x="${f1(X(.5)-12)}" y="364" width="3" height="40" fill="#3a2a1a"/>`;
+ s+=`<path d="M${f1(X(.64))},700L${f1(X(.64)+6)},420" stroke="#6d6a52" stroke-width="8" stroke-linecap="round"/><rect x="${f1(X(.58))}" y="640" width="70" height="60" rx="10" fill="#1e2228"/><rect x="${f1(X(.67))}" y="660" width="70" height="40" rx="4" fill="#e9eef2" opacity=".85"/><path d="M${f1(X(.75))},700l6,-34h40l6,34z" fill="#ff6b1a"/>`;
+ s+=`<rect x="${f1(TX-TW/2-20)}" y="${f1(438+TW*.56)}" width="${f1(TW+40)}" height="${f1(700-438-TW*.56)}" fill="#6b3f24"/><path d="M${f1(TX-TW/2-10)},${f1(438+TW*.56+40)}h${f1(TW+20)}M${f1(TX-TW/2-10)},${f1(438+TW*.56+80)}h${f1(TW+20)}" stroke="#4a2a16" stroke-width="3"/>`;
+ s+=`<path class="tvglow" d="M${f1(TX-TW/2)},450L${f1(B0+40)},${BT-40}L${f1(B0+40)},${BT+60}L${f1(TX-TW/2)},${f1(438+TW*.56)}Z" fill="#5a74ff"/>`;
+ s+=`<rect x="${f1(TX-TW/2)}" y="430" width="${f1(TW)}" height="${f1(TW*.56)}" rx="6" fill="#0d0d10"/><rect x="${f1(TX-TW/2+8)}" y="438" width="${f1(TW-16)}" height="${f1(TW*.56-16)}" fill="url(#tvG)"/><g clip-path="url(#tvC)"><g id="tvbird" transform="translate(-200,0)">${birdSVG('pheasant').replace('id="bird" style="display:none"','transform="scale(.55)"')}</g></g>`;
+ if(c.time==='night')s+=`<rect x="-60" y="-60" width="1720" height="1020" fill="#0a0f22" opacity=".35"/>`;
+ s+=`<rect x="${f1(B0-20)}" y="470" width="40" height="250" rx="8" fill="#5a3a22"/><rect x="${f1(B0)}" y="${BT}" width="${f1(B1-B0)}" height="80" rx="10" fill="#f3f1ec"/><rect x="${f1(B0)}" y="${BT+58}" width="${f1(B1-B0)}" height="22" fill="#e4e0d6"/><ellipse cx="${f1(B0+70)}" cy="${BT-6}" rx="60" ry="22" fill="#fbfaf6"/>`;
+ s+=`<g id="actors">${dogSVG('toby')}${dogSVG('tucker')}</g>`;
+ s+=`<path d="M${f1(B0+60)},${BT+16}Q${f1(X(.2))},${BT-10} ${f1(X(.3))},${BT+20}T${f1(X(.48))},${BT+14}Q${f1(X(.56))},${BT+40} ${f1(B1-20)},${BT+30}V${BT+92}H${f1(B0+40)}Z" fill="#efe3c4"/><path d="M${f1(X(.2))},${BT+30}q30,20 60,4M${f1(X(.42))},${BT+40}q30,16 60,0" stroke="#dccfae" stroke-width="4" fill="none"/>`;
+ s+='<g id="top"></g>';
+ const L=16,tuck=[[0,3,.4,.4,'lie up',1],[3,6.5,.4,.4,'lie look',1],[6.5,9,.4,.4,'lie up wag',1],[9,16,.4,.4,'lie up',1]],toby=[[0,3,.2,.2,'lie up',1],[3,6.5,.2,.2,'lie look',1],[6.5,10,.2,.2,'lie up',1],[10,16,.2,.2,'lie sleep',1]];
+ let tv,said=-1;
+ return{svg:s,clip:'#win',init(){bind(D.toby,'dog');bind(D.tucker,'dog');D.toby.y=D.tucker.y=BT+20;D.toby.s=D.tucker.s=c.V.w<700?.8:.95;tv=document.getElementById('tvbird');this.update(0,reduce?4:0)},
+  update(dt,t){t%=L;runSeg(D.tucker,tuck,t,X);runSeg(D.toby,toby,t,X);
+   const u=(t-3)/3.5;tv.setAttribute('transform',u>0&&u<1?`translate(${f1(TX-TW/2-30+(TW+60)*u)},${f1(438+TW*.4-TW*.25*u)})`:'translate(-400,0)');
+   if(t>4.2&&t<6&&said!==Math.floor(st/L)){said=Math.floor(st/L);say('Woof!',D.toby.x+80,BT-120,1.3)}}}};
 
 /* ---------- precipitation ---------- */
 function initFx(c){
